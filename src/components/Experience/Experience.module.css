@@ -1,0 +1,130 @@
+.section {
+    padding: 80px 0;
+    position: relative;
+    /* overflow: hidden; */
+    /* Careful with overflow if we want them to stick out, but usually we want to clip */
+    overflow: hidden;
+}
+
+.leftSideImage,
+.rightSideImage {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 100%;
+    /* Or auto? User said 'full' so height 100% is safe */
+    width: auto;
+    max-width: 400px;
+    /* Limit width */
+    object-fit: cover;
+    z-index: 0;
+    opacity: 0.5;
+    /* Ensure they aren't too distracting */
+    pointer-events: none;
+    mix-blend-mode: screen;
+    /* Blend nicely with dark background */
+}
+
+.leftSideImage {
+    left: 0;
+    -webkit-mask-image: linear-gradient(to right, black 20%, transparent 100%);
+    mask-image: linear-gradient(to right, black 20%, transparent 100%);
+}
+
+.rightSideImage {
+    right: 0;
+    -webkit-mask-image: linear-gradient(to left, black 20%, transparent 100%);
+    mask-image: linear-gradient(to left, black 20%, transparent 100%);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    width: 100%;
+}
+
+.header {
+    margin-bottom: 40px;
+    border-top: 1px solid #222;
+    padding-top: 20px;
+}
+
+.header h2 {
+    font-size: 14px;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    letter-spacing: 1px;
+}
+
+.list {
+    display: flex;
+    flex-direction: column;
+}
+
+.item {
+    display: flex;
+    flex-direction: column;
+    padding: 32px 0;
+    border-bottom: 1px solid #222;
+    transition: opacity 0.3s ease;
+}
+
+.headerRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 16px;
+}
+
+.descriptionList {
+    list-style: disc;
+    padding-left: 20px;
+    color: var(--text-secondary);
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.descriptionList li {
+    margin-bottom: 8px;
+}
+
+.item:hover {
+    opacity: 0.7;
+}
+
+.mainInfo {
+    display: flex;
+    gap: 32px;
+    align-items: center;
+}
+
+.company {
+    font-size: 24px;
+    font-weight: 600;
+}
+
+.role {
+    color: var(--text-secondary);
+    font-size: 16px;
+}
+
+.date {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+@media (max-width: 600px) {
+    .item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+    }
+
+    .mainInfo {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+    }
+}

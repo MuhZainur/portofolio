@@ -1,0 +1,77 @@
+.hero {
+    position: relative;
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--bg-color);
+    overflow: hidden;
+}
+
+.content {
+    position: relative;
+    z-index: 10;
+    /* Above particles */
+    text-align: center;
+    max-width: 1000px;
+    /* Increased from 800px */
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+}
+
+.greeting {
+    font-size: 5rem;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--text-color);
+    background: linear-gradient(180deg, #FFFFFF 0%, rgba(255, 255, 255, 0.7) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin: 0;
+}
+
+.intro {
+    font-size: 1.5rem;
+    color: #888;
+    max-width: 900px;
+    /* Increased from 600px */
+    margin: 0;
+    line-height: 1.6;
+    text-align: justify;
+    /* Rata kanan kiri */
+}
+
+.status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 20px;
+    background: rgba(204, 255, 0, 0.1);
+    border: 1px solid rgba(204, 255, 0, 0.2);
+    color: var(--accent-color);
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    background-color: var(--accent-color);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--accent-color);
+}
+
+@media (max-width: 768px) {
+    .greeting {
+        font-size: 3rem;
+    }
+
+    .intro {
+        font-size: 1.1rem;
+    }
+}

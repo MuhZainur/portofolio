@@ -1,0 +1,26 @@
+/* Continuous Gray AI/Data Background */
+.grayThemeWrapper {
+    position: relative;
+    width: 100%;
+    /* Gradient Dark Grey Background */
+    background:
+        radial-gradient(circle at 15% 50%, rgba(255, 255, 255, 0.05), transparent 25%),
+        radial-gradient(circle at 85% 30%, rgba(255, 255, 255, 0.05), transparent 25%);
+    background-color: #050505;
+}
+
+.grayThemeWrapper::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Subtle Grid Overlay */
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+    pointer-events: none;
+    z-index: 0;
+}
