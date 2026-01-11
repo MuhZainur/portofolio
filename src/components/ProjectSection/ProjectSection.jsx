@@ -51,7 +51,7 @@ const ProjectSection = ({ title, projects: initialProjects, id, bgImage }) => {
                      "description": desc,
                      "image": image.asset->url,
                      mediumLink
-                 }`;
+                 } | order(_createdAt desc)`;
                 const sanityProjects = await client.fetch(query);
                 if (sanityProjects && sanityProjects.length > 0) {
                     setProjects(sanityProjects);
