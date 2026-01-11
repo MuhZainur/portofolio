@@ -45,13 +45,13 @@ const ProjectSection = ({ title, projects: initialProjects, id, bgImage }) => {
             if (!isValidProjectId()) return;
 
             try {
-                const query = `*[_type == "project" && "${title}" in categories[]] {
+                const query = `*[_type == "project" && "${title}" in categories[]] | order(_createdAt desc) {
                      _id,
                      title,
                      "description": desc,
                      "image": image.asset->url,
                      mediumLink
-                 } | order(_createdAt desc)`;
+                 }`;
                 const sanityProjects = await client.fetch(query);
                 if (sanityProjects && sanityProjects.length > 0) {
                     setProjects(sanityProjects);
