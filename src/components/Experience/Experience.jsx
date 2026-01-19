@@ -14,7 +14,7 @@ const Experience = () => {
             if (!isValidProjectId()) return;
 
             try {
-                const query = `*[_type == "experience"] | order(date desc) {
+                const query = `*[_type == "experience"] | order(_createdAt desc) {
                     _id,
                     company,
                     role,

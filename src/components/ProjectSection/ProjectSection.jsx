@@ -64,12 +64,12 @@ const ProjectSection = ({ title, projects: initialProjects, id, bgImage }) => {
         fetchProjects();
     }, [title]);
 
-    const visibleProjects = projects.slice(startIndex, startIndex + 3);
+    const visibleCount = 3;
     const showLeftArrow = startIndex > 0;
-    const showRightArrow = startIndex + 3 < projects.length;
+    const showRightArrow = startIndex < projects.length - visibleCount;
 
     const nextProjects = () => {
-        if (startIndex + 3 < projects.length) {
+        if (startIndex < projects.length - visibleCount) {
             setStartIndex(prev => prev + 1);
         }
     };
@@ -105,12 +105,41 @@ const ProjectSection = ({ title, projects: initialProjects, id, bgImage }) => {
                         </button>
                     )}
 
-                    <div className={styles.grid}>
-                        <AnimatePresence mode='wait'>
-                            {visibleProjects.map((project) => (
-                                <ProjectCard key={project._id || project.id} project={project} />
+                    <div className={styles.gridContainer}>
+                        <div
+                            className={styles.grid}
+                            style={{
+                                transform: `translateX(-${startIndex * (100 / visibleCount)}%)`,
+                            }}
+                        >
+                            {projects.map((project) => (
+                                <motion.div
+                                    key={project._id || project.id}
+                                    className={styles.card}
+                                    whileHover={{ y: -5 }}
+                                    transition={{ duration: 0.3 }}
+                                >
+                                    <div className={styles.imageContainer}>
+                                        {project.mediumLink ? (
+                                            <a href={project.mediumLink} target="_blank" rel="noopener noreferrer">
+                                                <img src={project.image} alt={project.title} className={styles.image} />
+                                            </a>
+                                        ) : (
+                                            <img src={project.image} alt={project.title} className={styles.image} />
+                                        )}
+                                    </div>
+                                    <div className={styles.info}>
+                                        <h3 className={styles.title}>{project.title}</h3>
+                                        <p className={styles.description}>{project.description}</p>
+                                        {project.mediumLink && (
+                                            <a href={project.mediumLink} target="_blank" rel="noopener noreferrer" className={styles.link}>
+                                                Read on Medium
+                                            </a>
+                                        )}
+                                    </div>
+                                </motion.div>
                             ))}
-                        </AnimatePresence>
+                        </div>
                     </div>
 
                     {showRightArrow && (
