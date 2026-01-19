@@ -10,5 +10,7 @@ export const footerData = {
     copyright: "",
     socialLinks: {
         linkedin: "https://www.linkedin.com/in/muhammad-zainurrahman/",
+        github: "https://github.com/MuhZainur",
+        medium: "https://medium.com/@ZainDataAI"
     }
 };

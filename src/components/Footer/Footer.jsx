@@ -1,5 +1,5 @@
 import React from 'react';
-import { FaDribbble, FaLinkedinIn, FaTwitter, FaInstagram, FaFacebookF } from 'react-icons/fa';
+import { FaLinkedinIn, FaGithub, FaMedium } from 'react-icons/fa';
 import styles from './Footer.module.css';
 import { footerData } from '../../data/general';
 
@@ -25,6 +25,22 @@ const Footer = () => {
                                 className={`${styles.icon} ${styles.linkedin}`}
                             >
                                 <FaLinkedinIn />
+                            </a>
+                            <a
+                                href={footerData.socialLinks.github}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className={`${styles.icon} ${styles.github}`}
+                            >
+                                <FaGithub />
+                            </a>
+                            <a
+                                href={footerData.socialLinks.medium}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className={`${styles.icon} ${styles.medium}`}
+                            >
+                                <FaMedium />
                             </a>
                         </div>
                     </div>

@@ -97,10 +97,10 @@
 
 .grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - 64px) / 3);
     gap: 32px;
     transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-    width: 100%;
 }
 
 @media (max-width: 900px) {
